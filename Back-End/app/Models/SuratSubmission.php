@@ -24,6 +24,11 @@ class SuratSubmission extends Model
         'file_kk',
         'file_rt_rw',
         'tgl_verifikasi',
+        'nama_usaha',
+        'jenis_usaha',
+        'lokasi_usaha',
+        'tahun_berdiri_usaha',
+        'file_lokasi_usaha',
     ];
 
     /**

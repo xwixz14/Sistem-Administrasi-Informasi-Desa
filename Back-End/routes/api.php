@@ -4,12 +4,16 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SuratController;
+use App\Http\Controllers\BeritaController;
 
 /*
 |--------------------------------------------------------------------------
 | API Routes
 |--------------------------------------------------------------------------
 */
+
+// Rute Publik (Berita)
+Route::get('/berita', [BeritaController::class, 'index']);
 
 // Rute Autentikasi Publik (Warga)
 Route::post('/register', [AuthController::class, 'register']);

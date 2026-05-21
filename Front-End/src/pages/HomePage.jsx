@@ -54,8 +54,17 @@ export default function HomePage() {
   const [formGender, setFormGender] = useState('Laki-laki');
   const [formDob, setFormDob] = useState('');
 
+  const [formNamaUsaha, setFormNamaUsaha] = useState('');
+  const [formJenisUsaha, setFormJenisUsaha] = useState('');
+  const [formLokasiUsaha, setFormLokasiUsaha] = useState('');
+  const [formTahunBerdiri, setFormTahunBerdiri] = useState('');
+  const [formKeperluan, setFormKeperluan] = useState(''); // also acts as Tujuan Pembuatan SKU
+  const [uploadedLokasiUsaha, setUploadedLokasiUsaha] = useState(null);
+
   const [historyList, setHistoryList] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [rejectionMessage, setRejectionMessage] = useState(null);
+  const [newsList, setNewsList] = useState([]);
 
   // Banner Slides Mock Data with premium landscapes
   const slides = [
@@ -166,6 +175,22 @@ export default function HomePage() {
     }
   }, [activeTab, formSubmitted]);
 
+  // Fetch Berita Desa from Laravel API
+  useEffect(() => {
+    const fetchNews = async () => {
+      try {
+        const response = await fetch('http://127.0.0.1:8000/api/berita');
+        const data = await response.json();
+        if (Array.isArray(data)) {
+          setNewsList(data);
+        }
+      } catch (error) {
+        console.error('Error fetching berita:', error);
+      }
+    };
+    fetchNews();
+  }, []);
+
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev + 1) % slides.length);
   };
@@ -174,27 +199,7 @@ export default function HomePage() {
     setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
   };
 
-  // Berita Terbaru Mock Data based on your screenshot
-  const newsList = [
-    {
-      id: 1,
-      category: 'Prestasi',
-      categoryColor: '#059669', // Emerald
-      title: 'Desa Hanura Terima Apresiasi Desa BRILiaN 2025 dari BRI....',
-      excerpt: 'Desa Hanura, Kecamatan Teluk Pandan, Kabupaten Pesawaran kembali mencatat prestasi tingkat nasional ',
-      date: '25 Nov 2025',
-      image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=300&auto=format&fit=crop&q=60'
-    },
-    {
-      id: 2,
-      category: 'Pembangunan',
-      categoryColor: '#3b82f6', // Blue
-      title: 'Pembangunan Sentra UMKM Kuliner Dusun 2 Resmi Diluncurkan',
-      excerpt: 'Guna mendorong roda ekonomi warga, Pemerintah Desa meluncurkan proyek pembangunan gerai UMKM terpadu ',
-      date: '24 Nov 2025',
-      image: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=300&auto=format&fit=crop&q=60'
-    }
-  ];
+
 
   // API Submit Handler to send dynamic data to Laravel & MySQL
   const handleSubmit = async () => {
@@ -231,6 +236,15 @@ export default function HomePage() {
       return;
     }
 
+    if (activeTab === 'form_usaha') {
+      if (!formNamaUsaha) { alert('Harap isi Nama Usaha!'); return; }
+      if (!formJenisUsaha) { alert('Harap isi Jenis Usaha!'); return; }
+      if (!formLokasiUsaha) { alert('Harap isi Lokasi Usaha!'); return; }
+      if (!formTahunBerdiri) { alert('Harap isi Tahun Berdiri!'); return; }
+      if (!formKeperluan) { alert('Harap isi Tujuan Pembuatan SKU!'); return; }
+      if (!uploadedLokasiUsaha) { alert('Harap unggah Foto Lokasi Usaha!'); return; }
+    }
+
     setLoading(true);
 
     // Map activeTab to jenis_surat
@@ -239,7 +253,7 @@ export default function HomePage() {
 
     if (activeTab === 'form_usaha') {
       jenisSurat = 'keterangan_usaha';
-      detailKeperluan = `Pengajuan Surat Keterangan Usaha warga atas nama ${formNama}, berdomisili di ${alamat}.`;
+      detailKeperluan = `Tujuan SKU: ${formKeperluan}`;
     } else if (activeTab === 'form_pindah') {
       jenisSurat = 'pengantar_rt_rw';
       detailKeperluan = `Pengajuan Surat Keterangan Pindah warga atas nama ${formNama}, berdomisili di ${alamat}.`;
@@ -268,6 +282,19 @@ export default function HomePage() {
       formData.append('file_rt_rw', uploadedFile);
     } else {
       formData.append('file_rt_rw', dummyBlob, 'rt_rw.png');
+    }
+
+    if (activeTab === 'form_usaha') {
+      formData.append('nama_usaha', formNamaUsaha);
+      formData.append('jenis_usaha', formJenisUsaha);
+      formData.append('lokasi_usaha', formLokasiUsaha);
+      formData.append('tahun_berdiri_usaha', formTahunBerdiri);
+      
+      if (uploadedLokasiUsaha && uploadedLokasiUsaha instanceof File) {
+        formData.append('file_lokasi_usaha', uploadedLokasiUsaha);
+      } else {
+        formData.append('file_lokasi_usaha', dummyBlob, 'lokasi.png');
+      }
     }
 
     const token = localStorage.getItem('token');
@@ -506,10 +533,12 @@ export default function HomePage() {
                 {/* News Metadata & Typography Content on Bottom */}
                 <div className="news-card-body">
                   <div className="news-card-top-meta">
-                    <span className="news-category-pill" style={{ backgroundColor: news.categoryColor + '22', color: news.categoryColor }}>
-                      {news.category}
+                    <span className="news-category-pill" style={{ backgroundColor: (news.category_color || '#3b82f6') + '22', color: news.category_color || '#3b82f6' }}>
+                      {news.category || 'Berita'}
                     </span>
-                    <span className="news-date">{news.date}</span>
+                    <span className="news-date">
+                      {new Date(news.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}
+                    </span>
                   </div>
                   
                   <h3 className="news-card-title">{news.title}</h3>
@@ -721,32 +750,34 @@ export default function HomePage() {
               </div>
             </section>
 
-            {/* Menu Layanan Surat */}
-            <section className="esurat-menu-section">
-              <h2 className="esurat-section-title">Menu Layanan Surat</h2>
-              <div className="esurat-menu-grid">
-                <div className="esurat-menu-card" onClick={() => setActiveTab('form_domisili')}>
-                  <div className="menu-card-icon-bg bg-emerald">
-                    <FileText size={20} className="menu-icon icon-emerald" />
+            {/* Menu Layanan Surat (Hanya Tampil Saat Surat Diproses) */}
+            {suratTab === 'diproses' && (
+              <section className="esurat-menu-section">
+                <h2 className="esurat-section-title">Menu Layanan Surat</h2>
+                <div className="esurat-menu-grid">
+                  <div className="esurat-menu-card" onClick={() => setActiveTab('form_domisili')}>
+                    <div className="menu-card-icon-bg bg-emerald">
+                      <FileText size={20} className="menu-icon icon-emerald" />
+                    </div>
+                    <span className="menu-card-title">Surat Domisili</span>
                   </div>
-                  <span className="menu-card-title">Surat Domisili</span>
-                </div>
 
-                <div className="esurat-menu-card" onClick={() => setActiveTab('form_usaha')}>
-                  <div className="menu-card-icon-bg bg-amber">
-                    <HandCoins size={20} className="menu-icon icon-amber" />
+                  <div className="esurat-menu-card" onClick={() => setActiveTab('form_usaha')}>
+                    <div className="menu-card-icon-bg bg-amber">
+                      <HandCoins size={20} className="menu-icon icon-amber" />
+                    </div>
+                    <span className="menu-card-title">Surat Keterangan Usaha</span>
                   </div>
-                  <span className="menu-card-title">Surat Keterangan Usaha</span>
-                </div>
 
-                <div className="esurat-menu-card" onClick={() => setActiveTab('form_pindah')}>
-                  <div className="menu-card-icon-bg bg-rose">
-                    <Users size={20} className="menu-icon icon-rose" />
+                  <div className="esurat-menu-card" onClick={() => setActiveTab('form_pindah')}>
+                    <div className="menu-card-icon-bg bg-rose">
+                      <Users size={20} className="menu-icon icon-rose" />
+                    </div>
+                    <span className="menu-card-title">Surat Keterangan Pindah</span>
                   </div>
-                  <span className="menu-card-title">Surat Keterangan Pindah</span>
                 </div>
-              </div>
-            </section>
+              </section>
+            )}
 
             {/* Riwayat Surat Terbaru list (Loaded dynamically from MySQL via API) */}
             <section className="esurat-history-section">
@@ -776,8 +807,6 @@ export default function HomePage() {
                       const handleItemClick = () => {
                         if (item.status === 'diproses') {
                           alert(`${title} Anda sedang ditinjau dan divalidasi oleh staf pelayanan Desa Hanura.`);
-                        } else if (item.status === 'ditolak') {
-                          alert(`Pengajuan Ditolak!\n\nAlasan: ${item.keterangan_penolakan || 'Berkas tidak lengkap.'}\n\nSilakan ajukan kembali.`);
                         } else if (item.status === 'selesai') {
                           alert(`Pengajuan Selesai & Disetujui!\n\nNomor Surat Resmi: ${item.nomor_surat}\n\nSurat fisik Anda sudah dapat diambil di Kantor Desa Hanura.`);
                         }
@@ -786,27 +815,33 @@ export default function HomePage() {
                       return (
                         <div 
                           key={item.id} 
-                          className={`history-item status-${item.status}`} 
-                          onClick={handleItemClick}
-                          style={{ cursor: 'pointer' }}
+                          className={`history-item-new status-${item.status}`} 
                         >
-                          <div className="history-icon-wrapper">
-                            <FileText size={18} className="history-icon" />
-                          </div>
-                          <div className="history-details">
+                          <div className="history-details-new">
                             <h4>{title}</h4>
-                            <span>Pengajuan: {dateFormatted}</span>
+                            <span>{dateFormatted}</span>
+                          </div>
+                          <div className="history-action-new">
                             {item.status === 'selesai' && (
-                              <span style={{ fontSize: '0.75rem', color: '#059669', display: 'block', marginTop: '2px', fontWeight: '500' }}>
-                                No: {item.nomor_surat}
-                              </span>
+                              <button 
+                                className="history-btn-selesai"
+                                onClick={handleItemClick}
+                              >
+                                Download
+                              </button>
+                            )}
+                            {item.status === 'ditolak' && (
+                              <button 
+                                className="history-btn-ditolak"
+                                onClick={() => setRejectionMessage(item.keterangan_penolakan || 'Mohon data yang ada masukan tidak akurat')}
+                              >
+                                Ditolak
+                              </button>
+                            )}
+                            {item.status === 'diproses' && (
+                              <span className="history-label-diproses">Diproses</span>
                             )}
                           </div>
-                          <span className={`history-status-pill text-${
-                            item.status === 'diproses' ? 'blue' : item.status === 'ditolak' ? 'rose' : 'emerald'
-                          }`}>
-                            {item.status === 'diproses' ? 'Diproses' : item.status === 'ditolak' ? 'Ditolak' : 'Selesai'}
-                          </span>
                         </div>
                       );
                     })
@@ -941,14 +976,6 @@ export default function HomePage() {
                   />
                 </div>
 
-                {/* Additional conditional fields for Usaha and Pindah */}
-                {activeTab === 'form_usaha' && (
-                  <div className="form-group-warga">
-                    <label className="form-label-warga">Nama Usaha / Jenis Dagang</label>
-                    <input type="text" className="form-input-warga" placeholder="Contoh: Toko Sembako Anda" />
-                  </div>
-                )}
-                
                 {activeTab === 'form_pindah' && (
                   <div className="form-group-warga">
                     <label className="form-label-warga">Alamat Tujuan Pindah</label>
@@ -957,8 +984,68 @@ export default function HomePage() {
                 )}
               </div>
 
-              {/* B. Persyaratan Section */}
-              <div className="form-section-title-warga margin-top-section">B. Persyaratan</div>
+              {/* B. Data Usaha Section (Khusus SKU) */}
+              {activeTab === 'form_usaha' && (
+                <>
+                  <div className="form-section-title-warga margin-top-section">B. Data Usaha</div>
+                  <div className="form-card-box-warga">
+                    <div className="form-group-warga">
+                      <label className="form-label-warga">Nama Usaha</label>
+                      <input 
+                        type="text" 
+                        className="form-input-warga" 
+                        placeholder="Contoh : Toko Jaya"
+                        value={formNamaUsaha}
+                        onChange={(e) => setFormNamaUsaha(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group-warga">
+                      <label className="form-label-warga">Jenis Usaha</label>
+                      <input 
+                        type="text" 
+                        className="form-input-warga" 
+                        placeholder="Contoh: Warung, UMKM, Jasa, Pertanian, dll"
+                        value={formJenisUsaha}
+                        onChange={(e) => setFormJenisUsaha(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group-warga">
+                      <label className="form-label-warga">Lokasi Usaha (Alamat Fisik)</label>
+                      <input 
+                        type="text" 
+                        className="form-input-warga" 
+                        placeholder="Masukan Alamat Lengkap Usaha"
+                        value={formLokasiUsaha}
+                        onChange={(e) => setFormLokasiUsaha(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group-warga">
+                      <label className="form-label-warga">Tahun Berdiri Usaha</label>
+                      <input 
+                        type="date" 
+                        className="form-input-warga" 
+                        value={formTahunBerdiri}
+                        onChange={(e) => setFormTahunBerdiri(e.target.value)}
+                      />
+                    </div>
+                    <div className="form-group-warga">
+                      <label className="form-label-warga">Tujuan Pembuatan SKU</label>
+                      <input 
+                        type="text" 
+                        className="form-input-warga" 
+                        placeholder="contoh: syarat pengajuan kredit mikro, syarat perizinan, dll"
+                        value={formKeperluan}
+                        onChange={(e) => setFormKeperluan(e.target.value)}
+                      />
+                    </div>
+                  </div>
+                </>
+              )}
+
+              {/* Persyaratan Section */}
+              <div className="form-section-title-warga margin-top-section">
+                {activeTab === 'form_usaha' ? 'C. Persyaratan' : 'B. Persyaratan'}
+              </div>
               
               <div className="form-card-box-warga">
                 {/* Real HTML5 Hidden File Inputs accepting PNG, JPG, JPEG, and PDF */}
@@ -992,6 +1079,18 @@ export default function HomePage() {
                   onChange={(e) => {
                     if (e.target.files && e.target.files[0]) {
                       setUploadedKk(e.target.files[0]);
+                    }
+                  }} 
+                />
+
+                <input 
+                  type="file" 
+                  id="input-file-lokasi-usaha" 
+                  accept=".png,.jpg,.jpeg,.pdf"
+                  style={{ display: 'none' }} 
+                  onChange={(e) => {
+                    if (e.target.files && e.target.files[0]) {
+                      setUploadedLokasiUsaha(e.target.files[0]);
                     }
                   }} 
                 />
@@ -1071,6 +1170,36 @@ export default function HomePage() {
                     </button>
                   )}
                 </div>
+
+                {activeTab === 'form_usaha' && (
+                  <>
+                    <div className="requirement-row-divider-warga" />
+                    
+                    {/* 4. Foto Lokasi Usaha (Khusus SKU) */}
+                    <div className="requirement-row-warga">
+                      <div style={{ display: 'flex', flexDirection: 'column' }}>
+                        <span className="requirement-label-warga">Upload Foto Lokasi Usaha</span>
+                        {uploadedLokasiUsaha && (
+                          <span style={{ fontSize: '0.7rem', color: '#10b981', marginTop: '2px', wordBreak: 'break-all' }}>
+                            {uploadedLokasiUsaha.name}
+                          </span>
+                        )}
+                      </div>
+                      {uploadedLokasiUsaha ? (
+                        <button className="upload-btn-warga uploaded" onClick={() => setUploadedLokasiUsaha(null)}>
+                          Terunggah ✓
+                        </button>
+                      ) : (
+                        <button 
+                          className="upload-btn-warga" 
+                          onClick={() => document.getElementById('input-file-lokasi-usaha').click()}
+                        >
+                          Upload
+                        </button>
+                      )}
+                    </div>
+                  </>
+                )}
               </div>
 
               {/* Centered Button Group: Batal (left) & Kirim (right) side by side */}
@@ -1088,6 +1217,12 @@ export default function HomePage() {
                     setUploadedFile(null);
                     setUploadedKtp(null);
                     setUploadedKk(null);
+                    setFormNamaUsaha('');
+                    setFormJenisUsaha('');
+                    setFormLokasiUsaha('');
+                    setFormTahunBerdiri('');
+                    setFormKeperluan('');
+                    setUploadedLokasiUsaha(null);
                     setActiveTab('surat');
                   }}
                 >
@@ -1135,6 +1270,23 @@ export default function HomePage() {
                 </div>
               </div>
             )}
+          </div>
+        )}
+
+        {/* Modal Alasan Penolakan */}
+        {rejectionMessage && (
+          <div className="rejection-modal-overlay">
+            <div className="rejection-modal-card fade-in">
+              <button 
+                className="rejection-modal-close" 
+                onClick={() => setRejectionMessage(null)}
+              >
+                <X size={20} color="#000" />
+              </button>
+              <div className="rejection-modal-content">
+                <h3>{rejectionMessage}</h3>
+              </div>
+            </div>
           </div>
         )}
       </div>
