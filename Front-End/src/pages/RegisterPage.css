@@ -1,0 +1,272 @@
+.register-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(2.5rem, 6vh, 4rem) 1.8rem clamp(1.2rem, 3vh, 2.2rem) 1.8rem;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff; /* Latar belakang putih bersih */
+  box-sizing: border-box;
+  overflow-x: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 1. Top Branding Header Row */
+.register-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: clamp(1.2rem, 4.5vh, 2.8rem);
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.register-brand-logo {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.register-brand-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.register-brand-title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #09580F; /* Hijau pekat */
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.register-brand-subtitle {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #09580F; /* Hijau pekat */
+  line-height: 1.35;
+  margin: 0.1rem 0 0 0;
+}
+
+/* 2. Main Heading Left Aligned */
+.register-heading-section {
+  text-align: left;
+  margin-bottom: clamp(1rem, 3vh, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.register-main-title {
+  font-size: clamp(1.45rem, 3.8vh, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.register-main-title span:first-child {
+  color: #000000; /* Hitam pekat */
+}
+
+.register-main-title span:last-child {
+  color: #09580F; /* Hijau pekat */
+}
+
+.register-main-subtitle {
+  font-size: 0.9rem;
+  color: #4b5563; /* Abu-abu gelap */
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* 3. Form Styling */
+.register-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2.5vh, 1.4rem);
+}
+
+.register-error-card {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1.5px solid rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  padding: 0.8rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+
+.form-group label {
+  font-size: 0.88rem;
+  font-weight: 600; /* Dipertebal sedikit agar kontras di layar putih */
+  color: #111827; /* Hitam pekat */
+  text-align: left;
+  margin-left: 4px;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  font-size: 1.1rem;
+  color: #9ca3af;
+  pointer-events: none;
+}
+
+/* Style input persis seperti screenshot (kotak gelap elegan) */
+.input-wrapper input,
+.input-wrapper select {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1.5px solid #d1d5db;
+  border-radius: 14px;
+  padding: clamp(0.9rem, 2vh, 1.1rem) 1.1rem clamp(0.9rem, 2vh, 1.1rem) 2.8rem;
+  color: #111827; /* Teks gelap/hitam */
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+/* Khusus kalender icon agar putih */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+  border-color: #09580F; /* Border berubah hijau saat diklik */
+  box-shadow: 0 0 12px rgba(9, 88, 15, 0.18);
+}
+
+.input-wrapper input::placeholder {
+  color: #9ca3af;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 1.1rem;
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 0.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.password-toggle-btn:hover {
+  color: #09580F; /* Aksen hijau saat hover mata */
+}
+
+/* 4. Submit Button dengan Hover Isi Solid (Seperti tombol kirim) */
+.register-submit-btn {
+  background: #ffffff;
+  border: 2px solid #09580F; /* Outline hijau */
+  color: #09580F; /* Teks hijau */
+  padding: clamp(0.8rem, 1.8vh, 1rem);
+  border-radius: 16px;
+  font-size: 0.92rem; /* Ukuran font diperkecil sesuai request */
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 60%;
+  max-width: 220px;
+  margin: clamp(1rem, 3.5vh, 1.8rem) auto 0 auto;
+  text-align: center;
+  display: block;
+}
+
+.register-submit-btn:hover:not(:disabled) {
+  background: #09580F; /* Latar belakang terisi penuh hijau! */
+  color: #ffffff; /* Teks berubah menjadi putih! */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(9, 88, 15, 0.25);
+}
+
+.register-submit-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.register-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  background: #f3f4f6;
+  border-color: #9ca3af;
+  color: #9ca3af;
+}
+
+/* 5. Footer Section */
+.register-footer {
+  text-align: center;
+  margin-top: clamp(1.5rem, 5vh, 2.8rem);
+  padding-bottom: clamp(1rem, 3vh, 2rem);
+  font-size: 0.92rem;
+  color: #111827; /* Hitam */
+}
+
+.login-link-btn {
+  background: transparent;
+  border: none;
+  color: #09580F; /* Teks link hijau pekat */
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0;
+  font-size: 0.92rem;
+  font-family: inherit;
+  margin-left: 0.1rem;
+  transition: opacity 0.2s;
+}
+
+.login-link-btn:hover {
+  text-decoration: underline;
+  opacity: 0.8;
+}
+
+/* Responsive Handling */
+@media (max-width: 480px) {
+  .form-row {
+    flex-direction: column;
+    gap: clamp(0.8rem, 2.5vh, 1.4rem);
+  }
+}

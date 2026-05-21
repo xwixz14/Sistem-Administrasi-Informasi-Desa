@@ -1,0 +1,184 @@
+.splash-container {
+  width: 100%;
+  height: 100%;
+  background-color: #ffffff; /* Latar belakang putih bersih sesuai screenshot */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.splash-content-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.splash-logo {
+  width: 95px;
+  height: 95px;
+  object-fit: contain;
+  z-index: 10;
+  opacity: 0;
+}
+
+/* Grup Teks Dua Baris Hijau Tua */
+.splash-text-container {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+  opacity: 0;
+  z-index: 5;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.splash-text-line {
+  font-family: var(--font-title);
+  font-size: 1.08rem; /* Lebih kecil dan proporsional sesuai request */
+  font-weight: 800;
+  line-height: 1.35;
+  color: #09580F; /* Warna hijau resmi #09580F */
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.12); /* Efek bayangan lembut */
+  letter-spacing: -0.015em;
+}
+
+/* --- ANIMATION CLASS TRIGGERS --- */
+
+/* Fase 2: Bounce Logo dari atas ke tengah */
+.logo-bounce {
+  animation: bounceIn 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Fase 3: Bergeser ke kiri untuk memberi ruang teks */
+.logo-shift-left {
+  animation: shiftLeft 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.text-reveal {
+  animation: revealText 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Fase 4: Teks memudar dan logo kembali ke tengah */
+.logo-return-center {
+  animation: returnCenter 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.text-fade-out {
+  animation: fadeOutText 1s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Fase 5: Zoom super besar dan memudar */
+.logo-zoom-fade {
+  animation: zoomFade 1s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+/* Fase 6: Lapisan transisi putih bersih */
+.white-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  background-color: #ffffff;
+  animation: overlayTransition 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* --- KEYFRAME DEFINITIONS --- */
+
+@keyframes bounceIn {
+  0% {
+    transform: translateY(-250px) scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(15px) scale(1.08);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-6px) scale(0.97);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Bergeser ke kiri seimbang */
+@keyframes shiftLeft {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-94px); /* Posisi matematis sempurna */
+    opacity: 1;
+  }
+}
+
+/* Teks muncul di sebelah kanan logo dengan jarak bernafas */
+@keyframes revealText {
+  0% {
+    opacity: 0;
+    transform: translateX(38px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(52px); /* Posisi matematis sempurna */
+  }
+}
+
+@keyframes returnCenter {
+  0% {
+    transform: translateX(-94px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeOutText {
+  0% {
+    opacity: 1;
+    transform: translateX(52px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(72px);
+  }
+}
+
+@keyframes zoomFade {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(8);
+    opacity: 0;
+  }
+}
+
+@keyframes overlayTransition {
+  0% {
+    opacity: 0;
+  }
+  40%, 60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}

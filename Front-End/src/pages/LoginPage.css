@@ -1,0 +1,257 @@
+.login-container {
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  /* Tambahkan padding atas agar kop surat turun lebih indah & tidak mentok atas */
+  padding: clamp(2.5rem, 6vh, 4rem) 1.8rem clamp(1.2rem, 3vh, 2.2rem) 1.8rem;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--dark-bg);
+  box-sizing: border-box;
+  overflow: hidden; /* Mengunci agar 100% bebas dari scrollbar vertikal */
+}
+
+/* 1. Top Branding Header Row */
+.login-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: clamp(1.2rem, 4.5vh, 2.8rem); /* Fleksibel berdasarkan tinggi layar */
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.login-brand-logo {
+  width: 80px; /* Sangat besar, gagah, & menonjol sesuai permintaan Anda! */
+  height: 80px;
+  object-fit: contain;
+}
+
+.login-brand-text {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.login-brand-title {
+  font-family: var(--font-title);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #09580F; /* Hijau resmi #09580F */
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.login-brand-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #09580F; /* Hijau resmi #09580F */
+  line-height: 1.35;
+  max-width: 320px; /* Diperlebar agar serasi dengan logo 80px */
+  margin-top: 0.1rem;
+}
+
+/* 2. Main Heading Left Aligned */
+.login-heading-section {
+  text-align: left;
+  margin-bottom: clamp(1rem, 3vh, 1.6rem); /* Jarak lebih rapat dan seimbang */
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.login-main-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.45rem, 3.8vh, 1.75rem); /* Teks sedikit lebih kecil agar lebih elegan */
+  font-weight: 800;
+  color: #000000; /* Hitam pekat sesuai screenshot */
+  line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+  letter-spacing: -0.02em;
+}
+
+.login-main-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: #4b5563; /* Abu-abu sedang */
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* 3. Form Styling */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.8rem, 2.5vh, 1.4rem); /* Merapat proporsional di HP pendek */
+}
+
+.login-error-card {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1.5px solid rgba(239, 68, 68, 0.2);
+  color: #ef4444;
+  padding: 0.8rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #111827; /* Hitam */
+  text-align: left;
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.input-icon {
+  position: absolute;
+  left: 1rem;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.input-wrapper input {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1.5px solid #d1d5db;
+  color: #111827; /* Teks gelap/hitam */
+  padding: clamp(0.9rem, 2vh, 1.1rem) 1.1rem clamp(0.9rem, 2vh, 1.1rem) 2.8rem;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  outline: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-sizing: border-box;
+}
+
+.input-wrapper input:focus {
+  border-color: #09580F;
+  box-shadow: 0 0 12px rgba(9, 88, 15, 0.18);
+  background-color: #ffffff;
+}
+
+.input-wrapper input::placeholder {
+  color: #9ca3af;
+}
+
+/* Eye Toggle Password */
+.password-toggle-btn {
+  position: absolute;
+  right: 1.1rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b; /* Slate 500 - warna abu-abu netral elegan */
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 0.2rem;
+}
+
+.password-toggle-btn:hover {
+  color: #09580F; /* Berubah menjadi hijau resmi saat disentuh! */
+}
+
+/* Lupa Password Wrapper */
+.forgot-password-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.1rem;
+}
+
+.forgot-password-btn {
+  background: transparent;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #111827; /* Hitam sesuai screenshot */
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 0.2s;
+}
+
+.forgot-password-btn:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* Centered Outlined Submit Button */
+.login-submit-btn {
+  background: #ffffff; /* Latar belakang putih */
+  border: 2px solid #09580F; /* Border hijau pekat sesuai screenshot */
+  color: #09580F; /* Teks hijau pekat */
+  padding: clamp(0.8rem, 1.8vh, 1rem); /* Padding tinggi vertikal dinamis */
+  border-radius: 16px;
+  font-size: 0.92rem; /* Diperkecil agar konsisten dengan halaman daftar */
+  font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 15px rgba(9, 88, 15, 0.04);
+  
+  /* Posisi di tengah & Lebar proporsional 60% sesuai screenshot */
+  width: 60%;
+  max-width: 220px;
+  margin: clamp(1rem, 3.5vh, 1.8rem) auto 0 auto;
+  text-align: center;
+  display: block;
+}
+
+.login-submit-btn:hover:not(:disabled) {
+  background: rgba(9, 88, 15, 0.04); /* Berpendar hijau halus */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(9, 88, 15, 0.12);
+}
+
+.login-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 4. Footer Section */
+.login-footer {
+  text-align: center;
+  margin-top: clamp(1.5rem, 5vh, 2.8rem); /* Jarak dinamis yang pas, tidak terlalu jauh */
+  padding-bottom: clamp(0.5rem, 1.5vh, 1rem); /* Ruang nafas aman di bagian bawah */
+  font-family: var(--font-body);
+  font-size: 0.92rem;
+  color: #111827; /* Hitam */
+}
+
+.register-link-btn {
+  background: transparent;
+  border: none;
+  color: #09580F; /* Hijau pekat bold sesuai screenshot */
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  cursor: pointer;
+  padding: 0;
+  display: inline-block;
+  margin-left: 0.1rem;
+  transition: opacity 0.2s;
+}
+
+.register-link-btn:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
